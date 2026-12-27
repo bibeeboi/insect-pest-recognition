@@ -1,0 +1,42 @@
+{
+  "annotation_format": "whitespace-separated: <filename> <label_id>",
+  "label_convention": "0-based (target index 0..N-1)",
+  "classes_count": 102,
+  "class_ids_contiguous_1_to_n": true,
+  "duplicate_annotation_entries": 0,
+  "missing_images": 0,
+  "unannotated_images_in_folder": {
+    "train": 0,
+    "val": 0,
+    "test": 0
+  },
+  "annotations_found_for_all_images": true,
+  "splits": {
+    "train": {
+      "samples": 5502,
+      "classes_present": 102,
+      "label_min": 0,
+      "label_max": 101,
+      "annotation_file": "D:\\Demo UAP\\train.txt",
+      "image_dir": "D:\\Demo UAP\\images\\train"
+    },
+    "val": {
+      "samples": 1222,
+      "classes_present": 102,
+      "label_min": 0,
+      "label_max": 101,
+      "annotation_file": "D:\\Demo UAP\\val.txt",
+      "image_dir": "D:\\Demo UAP\\images\\val"
+    },
+    "test": {
+      "samples": 1221,
+      "classes_present": 102,
+      "label_min": 0,
+      "label_max": 101,
+      "annotation_file": "D:\\Demo UAP\\test.txt",
+      "image_dir": "D:\\Demo UAP\\images\\test"
+    }
+  },
+  "validation_status": "passed",
+  "warnings": []
+}

@@ -1,0 +1,8 @@
+[project]
+name = "agrovision-api"
+version = "1.0.0"
+description = "FastAPI backend for AgroVision AI (IP102 dual-model pest classification)"
+requires-python = ">=3.11"
+
+[tool.fastapi]
+entrypoint = "app.main:app"

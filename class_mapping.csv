@@ -1,0 +1,103 @@
+class_id,class_name,target_index
+1,rice leaf roller,0
+2,rice leaf caterpillar,1
+3,paddy stem maggot,2
+4,asiatic rice borer,3
+5,yellow rice borer,4
+6,rice gall midge,5
+7,Rice Stemfly,6
+8,brown plant hopper,7
+9,white backed plant hopper,8
+10,small brown plant hopper,9
+11,rice water weevil,10
+12,rice leafhopper,11
+13,grain spreader thrips,12
+14,rice shell pest,13
+15,grub,14
+16,mole cricket,15
+17,wireworm,16
+18,white margined moth,17
+19,black cutworm,18
+20,large cutworm,19
+21,yellow cutworm,20
+22,red spider,21
+23,corn borer,22
+24,army worm,23
+25,aphids,24
+26,Potosiabre vitarsis,25
+27,peach borer,26
+28,english grain aphid,27
+29,green bug,28
+30,bird cherry-oataphid,29
+31,wheat blossom midge,30
+32,penthaleus major,31
+33,longlegged spider mite,32
+34,wheat phloeothrips,33
+35,wheat sawfly,34
+36,cerodonta denticornis,35
+37,beet fly,36
+38,flea beetle,37
+39,cabbage army worm,38
+40,beet army worm,39
+41,Beet spot flies,40
+42,meadow moth,41
+43,beet weevil,42
+44,sericaorient alismots chulsky,43
+45,alfalfa weevil,44
+46,flax budworm,45
+47,alfalfa plant bug,46
+48,tarnished plant bug,47
+49,Locustoidea,48
+50,lytta polita,49
+51,legume blister beetle,50
+52,blister beetle,51
+53,therioaphis maculata Buckton,52
+54,odontothrips loti,53
+55,Thrips,54
+56,alfalfa seed chalcid,55
+57,Pieris canidia,56
+58,Apolygus lucorum,57
+59,Limacodidae,58
+60,Viteus vitifoliae,59
+61,Colomerus vitis,60
+62,Brevipoalpus lewisi McGregor,61
+63,oides decempunctata,62
+64,Polyphagotars onemus latus,63
+65,Pseudococcus comstocki Kuwana,64
+66,parathrene regalis,65
+67,Ampelophaga,66
+68,Lycorma delicatula,67
+69,Xylotrechus,68
+70,Cicadella viridis,69
+71,Miridae,70
+72,Trialeurodes vaporariorum,71
+73,Erythroneura apicalis,72
+74,Papilio xuthus,73
+75,Panonchus citri McGregor,74
+76,Phyllocoptes oleiverus ashmead,75
+77,Icerya purchasi Maskell,76
+78,Unaspis yanonensis,77
+79,Ceroplastes rubens,78
+80,Chrysomphalus aonidum,79
+81,Parlatoria zizyphus Lucus,80
+82,Nipaecoccus vastalor,81
+83,Aleurocanthus spiniferus,82
+84,Tetradacus c Bactrocera minax,83
+85,Dacus dorsalis(Hendel),84
+86,Bactrocera tsuneonis,85
+87,Prodenia litura,86
+88,Adristyrannus,87
+89,Phyllocnistis citrella Stainton,88
+90,Toxoptera citricidus,89
+91,Toxoptera aurantii,90
+92,Aphis citricola Vander Goot,91
+93,Scirtothrips dorsalis Hood,92
+94,Dasineura sp,93
+95,Lawana imitata Melichar,94
+96,Salurnis marginella Guerr,95
+97,Deporaus marginatus Pascoe,96
+98,Chlumetia transversa,97
+99,Mango flat beak leafhopper,98
+100,Rhytidodera bowrinii white,99
+101,Sternochetus frigidus,100
+102,Cicadellidae,101

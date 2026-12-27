@@ -1,0 +1,707 @@
+{
+  "project": "IP102 Pest Classification — EfficientNet-B0 vs MobileNetV2",
+  "dataset_root": "D:\\Demo UAP",
+  "class_names_file": "D:\\Demo UAP\\classes.txt",
+  "annotation_files": {
+    "train": "D:\\Demo UAP\\train.txt",
+    "val": "D:\\Demo UAP\\val.txt",
+    "test": "D:\\Demo UAP\\test.txt"
+  },
+  "annotation_format": "whitespace-separated: <filename> <label_id>",
+  "label_convention": "0-based (target index 0..N-1)",
+  "num_classes": 102,
+  "class_mapping": [
+    {
+      "class_id": 1,
+      "class_name": "rice leaf roller",
+      "target_index": 0
+    },
+    {
+      "class_id": 2,
+      "class_name": "rice leaf caterpillar",
+      "target_index": 1
+    },
+    {
+      "class_id": 3,
+      "class_name": "paddy stem maggot",
+      "target_index": 2
+    },
+    {
+      "class_id": 4,
+      "class_name": "asiatic rice borer",
+      "target_index": 3
+    },
+    {
+      "class_id": 5,
+      "class_name": "yellow rice borer",
+      "target_index": 4
+    },
+    {
+      "class_id": 6,
+      "class_name": "rice gall midge",
+      "target_index": 5
+    },
+    {
+      "class_id": 7,
+      "class_name": "Rice Stemfly",
+      "target_index": 6
+    },
+    {
+      "class_id": 8,
+      "class_name": "brown plant hopper",
+      "target_index": 7
+    },
+    {
+      "class_id": 9,
+      "class_name": "white backed plant hopper",
+      "target_index": 8
+    },
+    {
+      "class_id": 10,
+      "class_name": "small brown plant hopper",
+      "target_index": 9
+    },
+    {
+      "class_id": 11,
+      "class_name": "rice water weevil",
+      "target_index": 10
+    },
+    {
+      "class_id": 12,
+      "class_name": "rice leafhopper",
+      "target_index": 11
+    },
+    {
+      "class_id": 13,
+      "class_name": "grain spreader thrips",
+      "target_index": 12
+    },
+    {
+      "class_id": 14,
+      "class_name": "rice shell pest",
+      "target_index": 13
+    },
+    {
+      "class_id": 15,
+      "class_name": "grub",
+      "target_index": 14
+    },
+    {
+      "class_id": 16,
+      "class_name": "mole cricket",
+      "target_index": 15
+    },
+    {
+      "class_id": 17,
+      "class_name": "wireworm",
+      "target_index": 16
+    },
+    {
+      "class_id": 18,
+      "class_name": "white margined moth",
+      "target_index": 17
+    },
+    {
+      "class_id": 19,
+      "class_name": "black cutworm",
+      "target_index": 18
+    },
+    {
+      "class_id": 20,
+      "class_name": "large cutworm",
+      "target_index": 19
+    },
+    {
+      "class_id": 21,
+      "class_name": "yellow cutworm",
+      "target_index": 20
+    },
+    {
+      "class_id": 22,
+      "class_name": "red spider",
+      "target_index": 21
+    },
+    {
+      "class_id": 23,
+      "class_name": "corn borer",
+      "target_index": 22
+    },
+    {
+      "class_id": 24,
+      "class_name": "army worm",
+      "target_index": 23
+    },
+    {
+      "class_id": 25,
+      "class_name": "aphids",
+      "target_index": 24
+    },
+    {
+      "class_id": 26,
+      "class_name": "Potosiabre vitarsis",
+      "target_index": 25
+    },
+    {
+      "class_id": 27,
+      "class_name": "peach borer",
+      "target_index": 26
+    },
+    {
+      "class_id": 28,
+      "class_name": "english grain aphid",
+      "target_index": 27
+    },
+    {
+      "class_id": 29,
+      "class_name": "green bug",
+      "target_index": 28
+    },
+    {
+      "class_id": 30,
+      "class_name": "bird cherry-oataphid",
+      "target_index": 29
+    },
+    {
+      "class_id": 31,
+      "class_name": "wheat blossom midge",
+      "target_index": 30
+    },
+    {
+      "class_id": 32,
+      "class_name": "penthaleus major",
+      "target_index": 31
+    },
+    {
+      "class_id": 33,
+      "class_name": "longlegged spider mite",
+      "target_index": 32
+    },
+    {
+      "class_id": 34,
+      "class_name": "wheat phloeothrips",
+      "target_index": 33
+    },
+    {
+      "class_id": 35,
+      "class_name": "wheat sawfly",
+      "target_index": 34
+    },
+    {
+      "class_id": 36,
+      "class_name": "cerodonta denticornis",
+      "target_index": 35
+    },
+    {
+      "class_id": 37,
+      "class_name": "beet fly",
+      "target_index": 36
+    },
+    {
+      "class_id": 38,
+      "class_name": "flea beetle",
+      "target_index": 37
+    },
+    {
+      "class_id": 39,
+      "class_name": "cabbage army worm",
+      "target_index": 38
+    },
+    {
+      "class_id": 40,
+      "class_name": "beet army worm",
+      "target_index": 39
+    },
+    {
+      "class_id": 41,
+      "class_name": "Beet spot flies",
+      "target_index": 40
+    },
+    {
+      "class_id": 42,
+      "class_name": "meadow moth",
+      "target_index": 41
+    },
+    {
+      "class_id": 43,
+      "class_name": "beet weevil",
+      "target_index": 42
+    },
+    {
+      "class_id": 44,
+      "class_name": "sericaorient alismots chulsky",
+      "target_index": 43
+    },
+    {
+      "class_id": 45,
+      "class_name": "alfalfa weevil",
+      "target_index": 44
+    },
+    {
+      "class_id": 46,
+      "class_name": "flax budworm",
+      "target_index": 45
+    },
+    {
+      "class_id": 47,
+      "class_name": "alfalfa plant bug",
+      "target_index": 46
+    },
+    {
+      "class_id": 48,
+      "class_name": "tarnished plant bug",
+      "target_index": 47
+    },
+    {
+      "class_id": 49,
+      "class_name": "Locustoidea",
+      "target_index": 48
+    },
+    {
+      "class_id": 50,
+      "class_name": "lytta polita",
+      "target_index": 49
+    },
+    {
+      "class_id": 51,
+      "class_name": "legume blister beetle",
+      "target_index": 50
+    },
+    {
+      "class_id": 52,
+      "class_name": "blister beetle",
+      "target_index": 51
+    },
+    {
+      "class_id": 53,
+      "class_name": "therioaphis maculata Buckton",
+      "target_index": 52
+    },
+    {
+      "class_id": 54,
+      "class_name": "odontothrips loti",
+      "target_index": 53
+    },
+    {
+      "class_id": 55,
+      "class_name": "Thrips",
+      "target_index": 54
+    },
+    {
+      "class_id": 56,
+      "class_name": "alfalfa seed chalcid",
+      "target_index": 55
+    },
+    {
+      "class_id": 57,
+      "class_name": "Pieris canidia",
+      "target_index": 56
+    },
+    {
+      "class_id": 58,
+      "class_name": "Apolygus lucorum",
+      "target_index": 57
+    },
+    {
+      "class_id": 59,
+      "class_name": "Limacodidae",
+      "target_index": 58
+    },
+    {
+      "class_id": 60,
+      "class_name": "Viteus vitifoliae",
+      "target_index": 59
+    },
+    {
+      "class_id": 61,
+      "class_name": "Colomerus vitis",
+      "target_index": 60
+    },
+    {
+      "class_id": 62,
+      "class_name": "Brevipoalpus lewisi McGregor",
+      "target_index": 61
+    },
+    {
+      "class_id": 63,
+      "class_name": "oides decempunctata",
+      "target_index": 62
+    },
+    {
+      "class_id": 64,
+      "class_name": "Polyphagotars onemus latus",
+      "target_index": 63
+    },
+    {
+      "class_id": 65,
+      "class_name": "Pseudococcus comstocki Kuwana",
+      "target_index": 64
+    },
+    {
+      "class_id": 66,
+      "class_name": "parathrene regalis",
+      "target_index": 65
+    },
+    {
+      "class_id": 67,
+      "class_name": "Ampelophaga",
+      "target_index": 66
+    },
+    {
+      "class_id": 68,
+      "class_name": "Lycorma delicatula",
+      "target_index": 67
+    },
+    {
+      "class_id": 69,
+      "class_name": "Xylotrechus",
+      "target_index": 68
+    },
+    {
+      "class_id": 70,
+      "class_name": "Cicadella viridis",
+      "target_index": 69
+    },
+    {
+      "class_id": 71,
+      "class_name": "Miridae",
+      "target_index": 70
+    },
+    {
+      "class_id": 72,
+      "class_name": "Trialeurodes vaporariorum",
+      "target_index": 71
+    },
+    {
+      "class_id": 73,
+      "class_name": "Erythroneura apicalis",
+      "target_index": 72
+    },
+    {
+      "class_id": 74,
+      "class_name": "Papilio xuthus",
+      "target_index": 73
+    },
+    {
+      "class_id": 75,
+      "class_name": "Panonchus citri McGregor",
+      "target_index": 74
+    },
+    {
+      "class_id": 76,
+      "class_name": "Phyllocoptes oleiverus ashmead",
+      "target_index": 75
+    },
+    {
+      "class_id": 77,
+      "class_name": "Icerya purchasi Maskell",
+      "target_index": 76
+    },
+    {
+      "class_id": 78,
+      "class_name": "Unaspis yanonensis",
+      "target_index": 77
+    },
+    {
+      "class_id": 79,
+      "class_name": "Ceroplastes rubens",
+      "target_index": 78
+    },
+    {
+      "class_id": 80,
+      "class_name": "Chrysomphalus aonidum",
+      "target_index": 79
+    },
+    {
+      "class_id": 81,
+      "class_name": "Parlatoria zizyphus Lucus",
+      "target_index": 80
+    },
+    {
+      "class_id": 82,
+      "class_name": "Nipaecoccus vastalor",
+      "target_index": 81
+    },
+    {
+      "class_id": 83,
+      "class_name": "Aleurocanthus spiniferus",
+      "target_index": 82
+    },
+    {
+      "class_id": 84,
+      "class_name": "Tetradacus c Bactrocera minax",
+      "target_index": 83
+    },
+    {
+      "class_id": 85,
+      "class_name": "Dacus dorsalis(Hendel)",
+      "target_index": 84
+    },
+    {
+      "class_id": 86,
+      "class_name": "Bactrocera tsuneonis",
+      "target_index": 85
+    },
+    {
+      "class_id": 87,
+      "class_name": "Prodenia litura",
+      "target_index": 86
+    },
+    {
+      "class_id": 88,
+      "class_name": "Adristyrannus",
+      "target_index": 87
+    },
+    {
+      "class_id": 89,
+      "class_name": "Phyllocnistis citrella Stainton",
+      "target_index": 88
+    },
+    {
+      "class_id": 90,
+      "class_name": "Toxoptera citricidus",
+      "target_index": 89
+    },
+    {
+      "class_id": 91,
+      "class_name": "Toxoptera aurantii",
+      "target_index": 90
+    },
+    {
+      "class_id": 92,
+      "class_name": "Aphis citricola Vander Goot",
+      "target_index": 91
+    },
+    {
+      "class_id": 93,
+      "class_name": "Scirtothrips dorsalis Hood",
+      "target_index": 92
+    },
+    {
+      "class_id": 94,
+      "class_name": "Dasineura sp",
+      "target_index": 93
+    },
+    {
+      "class_id": 95,
+      "class_name": "Lawana imitata Melichar",
+      "target_index": 94
+    },
+    {
+      "class_id": 96,
+      "class_name": "Salurnis marginella Guerr",
+      "target_index": 95
+    },
+    {
+      "class_id": 97,
+      "class_name": "Deporaus marginatus Pascoe",
+      "target_index": 96
+    },
+    {
+      "class_id": 98,
+      "class_name": "Chlumetia transversa",
+      "target_index": 97
+    },
+    {
+      "class_id": 99,
+      "class_name": "Mango flat beak leafhopper",
+      "target_index": 98
+    },
+    {
+      "class_id": 100,
+      "class_name": "Rhytidodera bowrinii white",
+      "target_index": 99
+    },
+    {
+      "class_id": 101,
+      "class_name": "Sternochetus frigidus",
+      "target_index": 100
+    },
+    {
+      "class_id": 102,
+      "class_name": "Cicadellidae",
+      "target_index": 101
+    }
+  ],
+  "preprocessing": {
+    "resize": [
+      224,
+      224
+    ],
+    "to_tensor": true,
+    "normalize_mean": [
+      0.485,
+      0.456,
+      0.406
+    ],
+    "normalize_std": [
+      0.229,
+      0.224,
+      0.225
+    ],
+    "color_mode": "RGB",
+    "augmentation": false
+  },
+  "hyperparameters": {
+    "image_size": 224,
+    "batch_size": 32,
+    "max_epochs": 30,
+    "feature_extraction_epochs": 5,
+    "early_stopping_patience": 5,
+    "optimizer": "Adam",
+    "loss_function": "CrossEntropyLoss",
+    "learning_rate_head": 0.001,
+    "learning_rate_finetune": 0.0001,
+    "pretrained_weights": "ImageNet",
+    "augmentation": false,
+    "checkpoint_selection": "highest validation accuracy (tie-break: lower validation loss)",
+    "early_stopping_metric": "validation accuracy (fine-tuning stage)",
+    "training_duration_definition": "wall-clock time of the epoch loop for both stages, excluding model creation and export",
+    "inference_time_definition": "per-image forward pass on test set, preprocessing excluded, batch size 32, 5 warm-up batches"
+  },
+  "random_seed": 42,
+  "library_versions": {
+    "python": "3.13.7",
+    "torch": "2.11.0+cu126",
+    "torchvision": "0.26.0+cu126",
+    "numpy": "2.4.0",
+    "pandas": "2.3.3",
+    "matplotlib": "3.10.8",
+    "seaborn": "0.13.2",
+    "scikit-learn": "1.8.0",
+    "pillow": "10.4.0"
+  },
+  "device": {
+    "type": "cuda",
+    "name": "NVIDIA GeForce RTX 2050",
+    "cuda_available": true
+  },
+  "dataset_validation": {
+    "annotation_format": "whitespace-separated: <filename> <label_id>",
+    "label_convention": "0-based (target index 0..N-1)",
+    "classes_count": 102,
+    "class_ids_contiguous_1_to_n": true,
+    "duplicate_annotation_entries": 0,
+    "missing_images": 0,
+    "unannotated_images_in_folder": {
+      "train": 0,
+      "val": 0,
+      "test": 0
+    },
+    "annotations_found_for_all_images": true,
+    "splits": {
+      "train": {
+        "samples": 5502,
+        "classes_present": 102,
+        "label_min": 0,
+        "label_max": 101,
+        "annotation_file": "D:\\Demo UAP\\train.txt",
+        "image_dir": "D:\\Demo UAP\\images\\train"
+      },
+      "val": {
+        "samples": 1222,
+        "classes_present": 102,
+        "label_min": 0,
+        "label_max": 101,
+        "annotation_file": "D:\\Demo UAP\\val.txt",
+        "image_dir": "D:\\Demo UAP\\images\\val"
+      },
+      "test": {
+        "samples": 1221,
+        "classes_present": 102,
+        "label_min": 0,
+        "label_max": 101,
+        "annotation_file": "D:\\Demo UAP\\test.txt",
+        "image_dir": "D:\\Demo UAP\\images\\test"
+      }
+    },
+    "validation_status": "passed",
+    "warnings": []
+  },
+  "training": {
+    "efficientnet_b0": {
+      "display_name": "EfficientNet-B0",
+      "checkpoint_path": "D:\\Demo UAP\\outputs\\efficientnet_b0\\best_model.pth",
+      "history_path": "D:\\Demo UAP\\outputs\\efficientnet_b0\\training_history.csv",
+      "best_epoch": 16,
+      "best_stage": "fine_tuning",
+      "best_val_acc": 0.48936170212765956,
+      "best_val_loss": 2.3634508818924527,
+      "epochs_run": 21,
+      "train_duration_sec": 1439.6994338999993,
+      "checkpoint_size_bytes": 16863801
+    },
+    "mobilenet_v2": {
+      "display_name": "MobileNetV2",
+      "checkpoint_path": "D:\\Demo UAP\\outputs\\mobilenetv2\\best_model.pth",
+      "history_path": "D:\\Demo UAP\\outputs\\mobilenetv2\\training_history.csv",
+      "best_epoch": 12,
+      "best_stage": "fine_tuning",
+      "best_val_acc": 0.48036006546644844,
+      "best_val_loss": 2.2959316986477316,
+      "epochs_run": 17,
+      "train_duration_sec": 992.0319319999999,
+      "checkpoint_size_bytes": 9674699
+    }
+  },
+  "evaluation": {
+    "efficientnet_b0": {
+      "display_name": "EfficientNet-B0",
+      "metrics": {
+        "accuracy": 0.47174447174447176,
+        "precision_macro": 0.4761090521685592,
+        "recall_macro": 0.4724896019013667,
+        "f1_macro": 0.4647927381558467,
+        "support_per_class_total": 1221,
+        "classes_with_zero_support": 0,
+        "classes_with_zero_predictions": 0,
+        "macro_zero_division": 0
+      },
+      "inference": {
+        "total_time_sec": 2.5245398999977624,
+        "total_images": 1221,
+        "seconds_per_image": 0.002067600245698413,
+        "milliseconds_per_image": 2.0676002456984133,
+        "warmup_batches": 5,
+        "batch_size": 32,
+        "includes_preprocessing": false,
+        "device": "cuda"
+      },
+      "model_size_mb": 16.082573890686035,
+      "model_size_bytes": 16863801,
+      "parameter_count": 4138210,
+      "trainable_parameter_count": 4138210,
+      "classification_report_path": "D:\\Demo UAP\\outputs\\evaluation\\classification_report_efficientnet.csv",
+      "confusion_matrix_path": "D:\\Demo UAP\\outputs\\evaluation\\confusion_matrix_efficientnet.png"
+    },
+    "mobilenet_v2": {
+      "display_name": "MobileNetV2",
+      "metrics": {
+        "accuracy": 0.4651924651924652,
+        "precision_macro": 0.4813872756289892,
+        "recall_macro": 0.4657011289364232,
+        "f1_macro": 0.4594754494921361,
+        "support_per_class_total": 1221,
+        "classes_with_zero_support": 0,
+        "classes_with_zero_predictions": 0,
+        "macro_zero_division": 0
+      },
+      "inference": {
+        "total_time_sec": 2.4492688000063936,
+        "total_images": 1221,
+        "seconds_per_image": 0.0020059531531583896,
+        "milliseconds_per_image": 2.0059531531583894,
+        "warmup_batches": 5,
+        "batch_size": 32,
+        "includes_preprocessing": false,
+        "device": "cuda"
+      },
+      "model_size_mb": 9.22651195526123,
+      "model_size_bytes": 9674699,
+      "parameter_count": 2354534,
+      "trainable_parameter_count": 2354534,
+      "classification_report_path": "D:\\Demo UAP\\outputs\\evaluation\\classification_report_mobilenet.csv",
+      "confusion_matrix_path": "D:\\Demo UAP\\outputs\\evaluation\\confusion_matrix_mobilenet.png"
+    }
+  },
+  "comparison_table_csv": "D:\\Demo UAP\\outputs\\evaluation\\comparison_results.csv"
+}

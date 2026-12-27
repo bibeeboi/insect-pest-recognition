@@ -1,0 +1,542 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AgroVision — Botanical Field Palette &amp; Backgrounds</title>
+<style>
+  :root {
+    --paper: #F3F5EE;
+    --surface: #FDFDF9;
+    --ink: #13221A;
+    --muted: #5F6F63;
+    --line: #DDE4D6;
+    --soft: #E7EDE1;
+    --brand: #1F5C43;
+    --brand-strong: #164533;
+    --lime: #C6E55A;
+    --lime-ink: #23350F;
+    --harvest: #E2A63D;
+    --clay: #C55B3D;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    line-height: 1.5;
+  }
+  .mono { font-family: "Cascadia Code", "Consolas", ui-monospace, monospace; }
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 0 24px; }
+  header.top {
+    position: sticky; top: 0; z-index: 20;
+    background: color-mix(in srgb, var(--paper) 86%, transparent);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid color-mix(in srgb, var(--line) 75%, transparent);
+  }
+  .top-inner { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 64px; }
+  .brandmark { display: flex; align-items: center; gap: 10px; font-weight: 650; letter-spacing: -0.01em; }
+  .brandmark .dot {
+    width: 34px; height: 34px; border-radius: 11px; background: var(--brand);
+    display: grid; place-items: center; color: var(--lime);
+  }
+  .pill {
+    display: inline-flex; align-items: center; gap: 7px;
+    border: 1px solid var(--line); background: var(--surface); color: var(--muted);
+    border-radius: 999px; padding: 6px 12px; font-size: 12px; font-weight: 550;
+  }
+  .pill .sw { width: 9px; height: 9px; border-radius: 50%; background: var(--lime); box-shadow: 0 0 0 3px color-mix(in srgb, var(--lime) 28%, transparent); }
+
+  section { padding: 44px 0; }
+  .hero {
+    position: relative; overflow: hidden; border-bottom: 1px solid var(--line);
+  }
+  .hero .bg-svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+  .hero .bg-svg svg { width: 100%; height: 100%; display: block; }
+  .hero .hero-inner { position: relative; z-index: 1; padding: 64px 0 60px; }
+  .eyebrow { font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--brand); font-weight: 650; margin: 0; }
+  h1 { font-size: clamp(2.2rem, 5vw, 3.6rem); line-height: 1.06; letter-spacing: -0.03em; margin: 14px 0 0; font-weight: 650; max-width: 20ch; }
+  h1 em { font-style: normal; color: var(--brand); }
+  .lede { color: var(--muted); max-width: 58ch; margin: 16px 0 0; font-size: 1.02rem; }
+  .hero-chips { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 26px; }
+  .chip { border-radius: 999px; padding: 7px 13px; font-size: 12px; font-weight: 600; border: 1px solid var(--line); background: color-mix(in srgb, var(--surface) 80%, transparent); }
+  .chip.lime { background: var(--lime); border-color: transparent; color: var(--lime-ink); }
+  .chip.brand { background: var(--brand); border-color: transparent; color: #fff; }
+
+  h2 { font-size: clamp(1.5rem, 2.6vw, 2rem); letter-spacing: -0.02em; line-height: 1.15; margin: 0; font-weight: 650; }
+  .sub { color: var(--muted); margin: 8px 0 0; max-width: 68ch; font-size: 0.95rem; }
+  .section-head { margin-bottom: 22px; }
+
+  .swatches { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; }
+  .swatch {
+    background: var(--surface); border: 1px solid var(--line); border-radius: 18px; overflow: hidden;
+    box-shadow: 0 1px 0 rgba(19,34,26,.03);
+  }
+  .swatch .chip-color { height: 78px; position: relative; }
+  .swatch .chip-color span { position: absolute; left: 10px; bottom: 9px; font-size: 10px; font-weight: 650; letter-spacing: .06em; text-transform: uppercase; opacity: .85; }
+  .swatch .meta { padding: 11px 12px 13px; }
+  .swatch .meta b { display: block; font-size: 13px; font-weight: 650; }
+  .swatch .meta code { display: block; margin-top: 3px; font-size: 12px; color: var(--muted); }
+  .swatch .meta small { display: block; margin-top: 6px; color: var(--muted); font-size: 11px; }
+
+  .badges { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+  .badge { display: inline-flex; align-items: center; gap: 7px; border-radius: 999px; padding: 6px 12px; font-size: 12px; font-weight: 600; border: 1px solid; }
+  .badge i { width: 8px; height: 8px; border-radius: 50%; background: currentColor; display: inline-block; }
+  .b-verified { background: #E6F4EA; border-color: #BFE0C8; color: #1E5A36; }
+  .b-expert { background: #FBF2DA; border-color: #EBD29A; color: #7A5310; }
+  .b-disagree { background: #FBE9E1; border-color: #F0C7B7; color: #8C3B25; }
+
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  @media (max-width: 880px) { .grid-2 { grid-template-columns: 1fr; } }
+
+  .demo-panel { border: 1px solid var(--line); border-radius: 24px; overflow: hidden; background: var(--paper); position: relative; min-height: 420px; display: flex; flex-direction: column; }
+  .demo-panel .bg-svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+  .demo-panel .bg-svg svg { width: 100%; height: 100%; display: block; }
+  .demo-content { position: relative; z-index: 1; padding: 26px; display: flex; flex-direction: column; gap: 18px; flex: 1; }
+  .demo-nav { display: flex; align-items: center; justify-content: space-between; }
+  .demo-nav .logo { display: flex; align-items: center; gap: 8px; font-weight: 650; font-size: 14px; }
+  .demo-nav .logo .mark { width: 28px; height: 28px; border-radius: 9px; background: var(--brand); display: grid; place-items: center; color: var(--lime); }
+  .demo-nav .links { display: flex; gap: 4px; background: var(--surface); border: 1px solid var(--line); padding: 3px; border-radius: 999px; font-size: 11px; color: var(--muted); }
+  .demo-nav .links span { padding: 4px 10px; border-radius: 999px; }
+  .demo-nav .links span:first-child { background: var(--soft); color: var(--ink); }
+  .btn-primary { display: inline-flex; align-items: center; gap: 6px; background: var(--brand); color: #fff; border: none; border-radius: 999px; padding: 10px 16px; font-size: 12px; font-weight: 600; }
+  .btn-lime { display: inline-flex; align-items: center; gap: 6px; background: var(--lime); color: var(--lime-ink); border: none; border-radius: 999px; padding: 10px 16px; font-size: 12px; font-weight: 650; }
+  .btn-ghost { display: inline-flex; align-items: center; gap: 6px; background: var(--surface); color: var(--ink); border: 1px solid var(--line); border-radius: 999px; padding: 10px 16px; font-size: 12px; font-weight: 600; }
+  .demo-hero-copy h3 { margin: 0; font-size: 27px; line-height: 1.08; letter-spacing: -0.025em; font-weight: 650; max-width: 14ch; }
+  .demo-hero-copy p { margin: 8px 0 0; color: var(--muted); font-size: 12.5px; max-width: 38ch; }
+  .demo-hero-copy .cta { display: flex; gap: 8px; margin-top: 16px; flex-wrap: wrap; }
+  .demo-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: auto; }
+  .stat-card { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 12px 13px; }
+  .stat-card.dark { background: var(--brand); border-color: transparent; color: #fff; }
+  .stat-card.dark .lbl { color: color-mix(in srgb, #fff 68%, transparent); }
+  .stat-card .num { font-size: 23px; font-weight: 650; letter-spacing: -0.02em; display: flex; align-items: center; gap: 7px; }
+  .stat-card .lbl { font-size: 10.5px; color: var(--muted); margin-top: 2px; }
+  .dot-lime { width: 7px; height: 7px; border-radius: 50%; background: var(--lime); display: inline-block; }
+
+  /* Dashboard mock */
+  .dash-shell { position: relative; border: 1px solid var(--line); border-radius: 24px; overflow: hidden; background: var(--paper); min-height: 460px; display: grid; grid-template-columns: 64px 1fr 190px; }
+  .dash-shell .bg-svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+  .dash-shell .bg-svg svg { width: 100%; height: 100%; display: block; }
+  .dash-rail { position: relative; z-index: 1; border-right: 1px solid var(--line); background: color-mix(in srgb, var(--surface) 82%, transparent); padding: 14px 10px; display: flex; flex-direction: column; align-items: center; gap: 10px; }
+  .rail-dot { width: 34px; height: 34px; border-radius: 11px; background: var(--brand); display: grid; place-items: center; color: var(--lime); font-size: 12px; font-weight: 700; }
+  .rail-btn { width: 34px; height: 34px; border-radius: 10px; border: 1px solid transparent; display: grid; place-items: center; color: var(--muted); font-size: 11px; }
+  .rail-btn.active { background: var(--soft); border-color: var(--line); color: var(--brand); font-weight: 700; }
+  .dash-main { position: relative; z-index: 1; padding: 16px; display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+  .dash-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .dash-head h3 { margin: 0; font-size: 16px; letter-spacing: -0.01em; font-weight: 650; }
+  .dash-head .search { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 7px 10px; font-size: 10.5px; color: var(--muted); flex: 1; max-width: 170px; }
+  .upload-card { background: color-mix(in srgb, var(--surface) 88%, transparent); border: 1px solid var(--line); border-radius: 16px; padding: 14px; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+  .upload-card .left { display: flex; align-items: center; gap: 11px; }
+  .upload-icon { width: 42px; height: 42px; border-radius: 12px; background: var(--soft); color: var(--brand); display: grid; place-items: center; font-size: 18px; }
+  .upload-card b { display: block; font-size: 12.5px; }
+  .upload-card span { font-size: 10.5px; color: var(--muted); }
+  .mini-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .mini-card { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 12px; min-width: 0; }
+  .mini-card .cap { display: flex; align-items: center; justify-content: space-between; font-size: 10.5px; color: var(--muted); }
+  .mini-card .big { font-size: 20px; font-weight: 650; letter-spacing: -0.02em; margin-top: 5px; }
+  .bar { height: 5px; border-radius: 999px; background: var(--soft); margin-top: 9px; overflow: hidden; }
+  .bar > i { display: block; height: 100%; border-radius: inherit; background: var(--brand); }
+  .bar.lime > i { background: var(--lime); }
+  .dash-side { position: relative; z-index: 1; border-left: 1px solid var(--line); background: color-mix(in srgb, var(--surface) 86%, transparent); padding: 14px 12px; display: flex; flex-direction: column; gap: 10px; }
+  .dash-side .title { font-size: 11px; font-weight: 650; letter-spacing: .02em; }
+  .result-row { border: 1px solid var(--line); background: var(--paper); border-radius: 11px; padding: 9px 10px; }
+  .result-row .name { font-size: 11px; font-weight: 600; display: flex; justify-content: space-between; gap: 6px; }
+  .result-row .pct { font-size: 10px; color: var(--muted); margin-top: 5px; }
+  .heat { height: 66px; border-radius: 11px; background:
+      radial-gradient(circle at 38% 44%, rgba(197,91,61,.85), rgba(226,166,61,.55) 32%, rgba(198,229,90,.35) 55%, transparent 75%),
+      linear-gradient(135deg, #2c4a36, #7a9c6c 55%, #b9c98a);
+    border: 1px solid var(--line); margin-top: 2px; position: relative;
+  }
+  .heat::after { content: "Grad-CAM"; position: absolute; left: 8px; bottom: 7px; font-size: 9px; letter-spacing: .08em; text-transform: uppercase; color: rgba(255,255,255,.9); font-weight: 650; }
+
+  /* Assets section */
+  .asset-card { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 16px; display: flex; flex-direction: column; gap: 10px; }
+  .asset-preview { border-radius: 12px; border: 1px solid var(--line); overflow: hidden; height: 130px; position: relative; background: var(--paper); }
+  .asset-preview .bg-svg { position: absolute; inset: 0; }
+  .asset-preview .bg-svg svg { width: 100%; height: 100%; display: block; }
+  .asset-card h4 { margin: 0; font-size: 13.5px; font-weight: 650; }
+  .asset-card p { margin: 0; font-size: 11.5px; color: var(--muted); }
+  .asset-card code { font-size: 11px; color: var(--brand); background: var(--soft); padding: 3px 7px; border-radius: 6px; align-self: flex-start; }
+  .tile-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  @media (max-width: 880px) { .tile-grid { grid-template-columns: 1fr; } }
+
+  pre { margin: 0; background: var(--ink); color: #E9F0E4; border-radius: 16px; padding: 16px 18px; overflow-x: auto; font-size: 11.5px; line-height: 1.65; }
+  pre .k { color: var(--lime); }
+  pre .c { color: #8fa392; }
+
+  .map-table { width: 100%; border-collapse: collapse; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; font-size: 12px; }
+  .map-table th, .map-table td { text-align: left; padding: 10px 14px; border-bottom: 1px solid var(--line); }
+  .map-table tr:last-child td { border-bottom: none; }
+  .map-table th { font-size: 10.5px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); font-weight: 650; background: color-mix(in srgb, var(--soft) 45%, var(--surface)); }
+  .map-table td code { font-size: 11.5px; }
+  .color-dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 6px; vertical-align: -1px; border: 1px solid rgba(19,34,26,.12); }
+
+  footer { border-top: 1px solid var(--line); padding: 26px 0 40px; color: var(--muted); font-size: 12px; }
+  .note { margin-top: 14px; font-size: 12px; color: var(--muted); }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap top-inner">
+    <div class="brandmark">
+      <span class="dot">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C7 4 4 8 4 13c0 4.4 3.6 8 8 8 4.4 0 8-3.6 8-8 0-5-3-9-8-11Zm.8 17.6v-5.2l3-3a.8.8 0 0 0-1.1-1.1l-2.6 2.5V7.2a.8.8 0 0 0-1.6 0v6.6l-2.3-2.3a.8.8 0 0 0-1.1 1.1l3 3v4.8a6.4 6.4 0 0 1-4.5-6.1c0-3.6 2-6.6 5.6-8.4 3.6 1.8 5.6 4.8 5.6 8.4a6.4 6.4 0 0 1-4 5.9Z"/></svg>
+      </span>
+      AgroVision
+    </div>
+    <span class="pill"><span class="sw"></span> Botanical Field · siap dipakai</span>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="bg-svg" aria-hidden="true">
+    <svg viewBox="0 0 1440 900" fill="none" preserveAspectRatio="xMidYMid slice">
+      <defs>
+        <radialGradient id="phSage" cx="0.42" cy="0.38" r="0.55"><stop offset="0" stop-color="#9CC5A8" stop-opacity="0.2"/><stop offset="1" stop-color="#9CC5A8" stop-opacity="0"/></radialGradient>
+        <radialGradient id="phLime" cx="0.78" cy="0.14" r="0.6"><stop offset="0" stop-color="#C6E55A" stop-opacity="0.46"/><stop offset="0.5" stop-color="#C6E55A" stop-opacity="0.12"/><stop offset="1" stop-color="#C6E55A" stop-opacity="0"/></radialGradient>
+        <radialGradient id="phForest" cx="0.1" cy="0.95" r="0.62"><stop offset="0" stop-color="#1F5C43" stop-opacity="0.2"/><stop offset="1" stop-color="#1F5C43" stop-opacity="0"/></radialGradient>
+        <linearGradient id="phDotFade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="0.62" stop-color="#fff" stop-opacity="0.5"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+        <pattern id="phDots" width="30" height="30" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.3" fill="#1F5C43" fill-opacity="0.18"/></pattern>
+        <mask id="phDotMask"><rect width="1440" height="900" fill="url(#phDotFade)"/></mask>
+        <path id="phBlob" d="M0-240C128-252 246-176 272-48C296 76 224 198 92 244C-40 290-178 250-240 142C-302 34-260-112-166-196C-108-244-54-234 0-240Z"/>
+      </defs>
+      <rect width="1440" height="900" fill="url(#phSage)"/>
+      <rect width="1440" height="900" fill="url(#phLime)"/>
+      <rect width="1440" height="900" fill="url(#phForest)"/>
+      <rect width="1440" height="900" fill="url(#phDots)" mask="url(#phDotMask)"/>
+      <g transform="translate(1128 420)" fill="none" stroke="#1F5C43" stroke-opacity="0.16" stroke-width="1.4">
+        <use href="#phBlob" transform="scale(1.18) rotate(-4)"/><use href="#phBlob" transform="scale(1)"/><use href="#phBlob" transform="scale(0.85) rotate(3)"/><use href="#phBlob" transform="scale(0.7) rotate(-2)"/><use href="#phBlob" transform="scale(0.55) rotate(2)"/><use href="#phBlob" transform="scale(0.4) rotate(-3)"/><use href="#phBlob" transform="scale(0.26) rotate(2)"/>
+      </g>
+      <g transform="translate(120 800)" fill="none" stroke="#1F5C43" stroke-opacity="0.12" stroke-width="1.2">
+        <use href="#phBlob" transform="scale(0.95) rotate(12)"/><use href="#phBlob" transform="scale(0.78) rotate(8)"/><use href="#phBlob" transform="scale(0.62) rotate(12)"/><use href="#phBlob" transform="scale(0.46) rotate(8)"/><use href="#phBlob" transform="scale(0.3) rotate(12)"/>
+      </g>
+    </svg>
+  </div>
+  <div class="wrap hero-inner">
+    <p class="eyebrow">Color Palette · Background Assets</p>
+    <h1>Botanical Field — <em>hijau hutan</em> untuk AgroVision.</h1>
+    <p class="lede">Palet agritech yang hangat dan tetap tajam: hijau hutan sebagai pondasi, lime sebagai sinyal AI, krem sage sebagai kertas, serta amber &amp; terakota untuk status.</p>
+    <div class="hero-chips">
+      <span class="chip brand">#1F5C43 · Brand</span>
+      <span class="chip lime">#C6E55A · Accent</span>
+      <span class="chip" style="background:#F3F5EE">#F3F5EE · Paper</span>
+      <span class="chip">#13221A · Ink</span>
+      <span class="chip" style="background:#E2A63D;border-color:transparent;color:#3a2a06">#E2A63D · Harvest</span>
+      <span class="chip" style="background:#C55B3D;border-color:transparent;color:#fff">#C55B3D · Clay</span>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="section-head">
+      <h2>1 · Core tokens</h2>
+      <p class="sub">Nilai pengganti langsung untuk 6 token monokrom yang sekarang ada di <code>globals.css</code> — nama token tetap, jadi semua <code>bg-paper</code>, <code>text-ink</code>, <code>border-line</code> ikut berubah tanpa refactor komponen.</p>
+    </div>
+    <div class="swatches">
+      <div class="swatch">
+        <div class="chip-color" style="background:#F3F5EE;color:#13221A"><span>Paper</span></div>
+        <div class="meta"><b>--color-paper</b><code>#F3F5EE</code><small>Background halaman (dulu #f5f5f2)</small></div>
+      </div>
+      <div class="swatch">
+        <div class="chip-color" style="background:#FDFDF9;color:#13221A"><span>Surface</span></div>
+        <div class="meta"><b>--color-surface</b><code>#FDFDF9</code><small>Kartu &amp; panel (dulu #ffffff)</small></div>
+      </div>
+      <div class="swatch">
+        <div class="chip-color" style="background:#13221A;color:#F3F5EE"><span>Ink</span></div>
+        <div class="meta"><b>--color-ink</b><code>#13221A</code><small>Teks &amp; kartu gelap (dulu #0d0d0c)</small></div>
+      </div>
+      <div class="swatch">
+        <div class="chip-color" style="background:#5F6F63;color:#fff"><span>Muted</span></div>
+        <div class="meta"><b>--color-muted</b><code>#5F6F63</code><small>Teks sekunder · kontras 4.85:1 AA</small></div>
+      </div>
+      <div class="swatch">
+        <div class="chip-color" style="background:#DDE4D6;color:#13221A"><span>Line</span></div>
+        <div class="meta"><b>--color-line</b><code>#DDE4D6</code><small>Border &amp; divider</small></div>
+      </div>
+      <div class="swatch">
+        <div class="chip-color" style="background:#E7EDE1;color:#13221A"><span>Soft</span></div>
+        <div class="meta"><b>--color-soft</b><code>#E7EDE1</code><small>Fill lembut, hover, ikon tile</small></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>2 · Brand, accent &amp; semantic</h2>
+      <p class="sub">Hijau hutan untuk tindakan utama, lime untuk aksen AI/scan yang “hidup”, harvest &amp; clay untuk status yang sudah dipakai badge sistem.</p>
+    </div>
+    <div class="swatches" style="margin-bottom:18px">
+      <div class="swatch">
+        <div class="chip-color" style="background:#1F5C43;color:#fff"><span>Brand</span></div>
+        <div class="meta"><b>--color-brand</b><code>#1F5C43</code><small>CTA, link aktif, logo, grafik</small></div>
+      </div>
+      <div class="swatch">
+        <div class="chip-color" style="background:#164533;color:#fff"><span>Brand Strong</span></div>
+        <div class="meta"><b>--color-brand-strong</b><code>#164533</code><small>Hover / pressed</small></div>
+      </div>
+      <div class="swatch">
+        <div class="chip-color" style="background:#C6E55A;color:#23350F"><span>Accent</span></div>
+        <div class="meta"><b>--color-accent</b><code>#C6E55A</code><small>Highlight AI, badge, focus ring</small></div>
+      </div>
+      <div class="swatch">
+        <div class="chip-color" style="background:#23350F;color:#C6E55A"><span>Accent Ink</span></div>
+        <div class="meta"><b>--color-accent-ink</b><code>#23350F</code><small>Teks di atas lime</small></div>
+      </div>
+      <div class="swatch">
+        <div class="chip-color" style="background:#E2A63D;color:#3a2a06"><span>Harvest</span></div>
+        <div class="meta"><b>--color-harvest</b><code>#E2A63D</code><small>Perlu cek ahli / peringatan</small></div>
+      </div>
+      <div class="swatch">
+        <div class="chip-color" style="background:#C55B3D;color:#fff"><span>Clay</span></div>
+        <div class="meta"><b>--color-clay</b><code>#C55B3D</code><small>Beda prediksi / error</small></div>
+      </div>
+    </div>
+    <div class="badges">
+      <span class="badge b-verified"><i></i>Terverifikasi · bg #E6F4EA · border #BFE0C8 · text #1E5A36</span>
+      <span class="badge b-expert"><i></i>Perlu Cek Ahli · bg #FBF2DA · border #EBD29A · text #7A5310</span>
+      <span class="badge b-disagree"><i></i>Beda Prediksi · bg #FBE9E1 · border #F0C7B7 · text #8C3B25</span>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>3 · Preview di tampilan nyata</h2>
+      <p class="sub">Kiri: landing hero dengan <code>hero-field.svg</code>. Kanan: dashboard dengan <code>dashboard-field.svg</code>. Semua kartu tetap bersih, warna hanya masuk lewat token &amp; aksen.</p>
+    </div>
+    <div class="grid-2">
+      <!-- Landing preview -->
+      <div class="demo-panel">
+        <div class="bg-svg" aria-hidden="true">
+          <svg viewBox="0 0 1440 900" fill="none" preserveAspectRatio="xMidYMid slice">
+            <defs>
+              <radialGradient id="dlSage" cx="0.42" cy="0.38" r="0.55"><stop offset="0" stop-color="#9CC5A8" stop-opacity="0.2"/><stop offset="1" stop-color="#9CC5A8" stop-opacity="0"/></radialGradient>
+              <radialGradient id="dlLime" cx="0.78" cy="0.14" r="0.6"><stop offset="0" stop-color="#C6E55A" stop-opacity="0.46"/><stop offset="0.5" stop-color="#C6E55A" stop-opacity="0.12"/><stop offset="1" stop-color="#C6E55A" stop-opacity="0"/></radialGradient>
+              <radialGradient id="dlForest" cx="0.1" cy="0.95" r="0.62"><stop offset="0" stop-color="#1F5C43" stop-opacity="0.2"/><stop offset="1" stop-color="#1F5C43" stop-opacity="0"/></radialGradient>
+              <pattern id="dlDots" width="30" height="30" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.3" fill="#1F5C43" fill-opacity="0.18"/></pattern>
+              <path id="dlBlob" d="M0-240C128-252 246-176 272-48C296 76 224 198 92 244C-40 290-178 250-240 142C-302 34-260-112-166-196C-108-244-54-234 0-240Z"/>
+            </defs>
+            <rect width="1440" height="900" fill="url(#dlSage)"/>
+            <rect width="1440" height="900" fill="url(#dlLime)"/>
+            <rect width="1440" height="900" fill="url(#dlForest)"/>
+            <rect width="1440" height="900" fill="url(#dlDots)" opacity="0.5"/>
+            <g transform="translate(1128 420)" fill="none" stroke="#1F5C43" stroke-opacity="0.16" stroke-width="1.4">
+              <use href="#dlBlob" transform="scale(1.18) rotate(-4)"/><use href="#dlBlob"/><use href="#dlBlob" transform="scale(0.85) rotate(3)"/><use href="#dlBlob" transform="scale(0.7) rotate(-2)"/><use href="#dlBlob" transform="scale(0.55) rotate(2)"/><use href="#dlBlob" transform="scale(0.4) rotate(-3)"/>
+            </g>
+          </svg>
+        </div>
+        <div class="demo-content">
+          <div class="demo-nav">
+            <div class="logo"><span class="mark"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C7 4 4 8 4 13c0 4.4 3.6 8 8 8 4.4 0 8-3.6 8-8 0-5-3-9-8-11Zm.8 17.6v-5.2l3-3a.8.8 0 0 0-1.1-1.1l-2.6 2.5V7.2a.8.8 0 0 0-1.6 0v6.6l-2.3-2.3a.8.8 0 0 0-1.1 1.1l3 3v4.8a6.4 6.4 0 0 1-4.5-6.1c0-3.6 2-6.6 5.6-8.4 3.6 1.8 5.6 4.8 5.6 8.4a6.4 6.4 0 0 1-4 5.9Z"/></svg></span>AgroVision</div>
+            <div class="links"><span>Fitur</span><span>102 Katalog</span><span>API</span></div>
+            <button class="btn-primary">Coba Demo</button>
+          </div>
+          <div class="demo-hero-copy">
+            <p class="eyebrow" style="font-size:10px">IP102 · Dual Model</p>
+            <h3>Deteksi 102 hama dari satu foto.</h3>
+            <p>EfficientNet-B0 untuk presisi, MobileNetV2 untuk kecepatan lapangan.</p>
+            <div class="cta">
+              <button class="btn-primary">Mulai Deteksi Gratis →</button>
+              <button class="btn-lime">Bandingkan Model</button>
+            </div>
+          </div>
+          <div class="demo-stats">
+            <div class="stat-card"><div class="num">47.3%</div><div class="lbl">Akurasi test set</div></div>
+            <div class="stat-card dark"><div class="num"><span class="dot-lime"></span>102</div><div class="lbl">Kelas hama · dataset IP102</div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Dashboard preview -->
+      <div class="dash-shell">
+        <div class="bg-svg" aria-hidden="true">
+          <svg viewBox="0 0 1440 900" fill="none" preserveAspectRatio="xMidYMid slice">
+            <defs>
+              <radialGradient id="ddLime" cx="0.82" cy="0.08" r="0.55"><stop offset="0" stop-color="#C6E55A" stop-opacity="0.2"/><stop offset="1" stop-color="#C6E55A" stop-opacity="0"/></radialGradient>
+              <radialGradient id="ddForest" cx="0.05" cy="0.95" r="0.55"><stop offset="0" stop-color="#1F5C43" stop-opacity="0.12"/><stop offset="1" stop-color="#1F5C43" stop-opacity="0"/></radialGradient>
+              <pattern id="ddDots" width="26" height="26" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#1F5C43" fill-opacity="0.1"/></pattern>
+              <pattern id="ddGrid" width="64" height="64" patternUnits="userSpaceOnUse"><path d="M64 0H0V64" stroke="#1F5C43" stroke-opacity="0.05"/></pattern>
+            </defs>
+            <rect width="1440" height="900" fill="url(#ddDots)"/>
+            <rect width="1440" height="900" fill="url(#ddGrid)"/>
+            <rect width="1440" height="900" fill="url(#ddLime)"/>
+            <rect width="1440" height="900" fill="url(#ddForest)"/>
+          </svg>
+        </div>
+        <div class="dash-rail">
+          <span class="rail-dot">AV</span>
+          <span class="rail-btn active">Scan</span>
+          <span class="rail-btn">Banding</span>
+          <span class="rail-btn">Katalog</span>
+          <span class="rail-btn">Stat</span>
+        </div>
+        <div class="dash-main">
+          <div class="dash-head">
+            <h3>Live Scan</h3>
+            <span class="search">Cari riwayat ⌘K</span>
+          </div>
+          <div class="upload-card">
+            <div class="left">
+              <span class="upload-icon">↑</span>
+              <div><b>Upload foto atau ambil gambar</b><span>JPG, PNG, WEBP · maks 10 MB</span></div>
+            </div>
+            <button class="btn-primary">Analisis</button>
+          </div>
+          <div class="mini-grid">
+            <div class="mini-card">
+              <div class="cap"><span>EfficientNet-B0</span><span>Presisi</span></div>
+              <div class="big">47.3%</div>
+              <div class="bar lime"><i style="width:47%"></i></div>
+            </div>
+            <div class="mini-card">
+              <div class="cap"><span>MobileNetV2</span><span>Cepat</span></div>
+              <div class="big">41.8%</div>
+              <div class="bar"><i style="width:42%"></i></div>
+            </div>
+          </div>
+        </div>
+        <div class="dash-side">
+          <span class="title">Hasil Prediksi</span>
+          <div class="heat"></div>
+          <span class="badge b-verified" style="justify-content:center"><i></i>Terverifikasi</span>
+          <div class="result-row">
+            <div class="name"><span>Nilaparvata lugens</span><span class="mono">0.82</span></div>
+            <div class="bar"><i style="width:82%"></i></div>
+          </div>
+          <div class="result-row">
+            <div class="name"><span>Scirpophaga incertulas</span><span class="mono">0.11</span></div>
+            <div class="bar"><i style="width:11%"></i></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>4 · Background assets</h2>
+      <p class="sub">Semua file ada di <code>frontend/public/backgrounds/</code> dan belum dipasang ke komponen apa pun.</p>
+    </div>
+    <div class="tile-grid">
+      <div class="asset-card">
+        <div class="asset-preview">
+          <div class="bg-svg" aria-hidden="true">
+            <svg viewBox="0 0 1440 900" fill="none" preserveAspectRatio="xMidYMid slice">
+              <defs>
+                <radialGradient id="a1Lime" cx="0.78" cy="0.14" r="0.6"><stop offset="0" stop-color="#C6E55A" stop-opacity="0.46"/><stop offset="1" stop-color="#C6E55A" stop-opacity="0"/></radialGradient>
+                <radialGradient id="a1Forest" cx="0.1" cy="0.95" r="0.62"><stop offset="0" stop-color="#1F5C43" stop-opacity="0.2"/><stop offset="1" stop-color="#1F5C43" stop-opacity="0"/></radialGradient>
+                <pattern id="a1Dots" width="30" height="30" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.3" fill="#1F5C43" fill-opacity="0.18"/></pattern>
+                <path id="a1Blob" d="M0-240C128-252 246-176 272-48C296 76 224 198 92 244C-40 290-178 250-240 142C-302 34-260-112-166-196C-108-244-54-234 0-240Z"/>
+              </defs>
+              <rect width="1440" height="900" fill="url(#a1Lime)"/><rect width="1440" height="900" fill="url(#a1Forest)"/>
+              <rect width="1440" height="900" fill="url(#a1Dots)"/>
+              <g transform="translate(1128 420)" fill="none" stroke="#1F5C43" stroke-opacity="0.16" stroke-width="1.4">
+                <use href="#a1Blob" transform="scale(1.18) rotate(-4)"/><use href="#a1Blob"/><use href="#a1Blob" transform="scale(0.85) rotate(3)"/><use href="#a1Blob" transform="scale(0.7) rotate(-2)"/><use href="#a1Blob" transform="scale(0.55) rotate(2)"/>
+              </g>
+            </svg>
+          </div>
+        </div>
+        <h4>hero-field.svg</h4>
+        <p>Glow lime + kontur topografi untuk landing hero. Transparan, overlay di atas <code>bg-paper</code>.</p>
+        <code>/backgrounds/hero-field.svg</code>
+      </div>
+      <div class="asset-card">
+        <div class="asset-preview">
+          <div class="bg-svg" aria-hidden="true">
+            <svg viewBox="0 0 1440 900" fill="none" preserveAspectRatio="xMidYMid slice">
+              <defs>
+                <radialGradient id="a2Lime" cx="0.82" cy="0.08" r="0.55"><stop offset="0" stop-color="#C6E55A" stop-opacity="0.2"/><stop offset="1" stop-color="#C6E55A" stop-opacity="0"/></radialGradient>
+                <pattern id="a2Dots" width="26" height="26" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#1F5C43" fill-opacity="0.1"/></pattern>
+                <pattern id="a2Grid" width="64" height="64" patternUnits="userSpaceOnUse"><path d="M64 0H0V64" stroke="#1F5C43" stroke-opacity="0.05"/></pattern>
+              </defs>
+              <rect width="1440" height="900" fill="url(#a2Dots)"/><rect width="1440" height="900" fill="url(#a2Grid)"/>
+              <rect width="1440" height="900" fill="url(#a2Lime)"/>
+              <g transform="translate(1190 760)" fill="none" stroke="#1F5C43" stroke-opacity="0.08" stroke-width="1.1">
+                <circle r="240"/><circle r="190"/><circle r="140"/><circle r="90"/><circle r="40"/>
+              </g>
+            </svg>
+          </div>
+        </div>
+        <h4>dashboard-field.svg</h4>
+        <p>Grid halus + kontur tipis untuk area dashboard. Sengaja low-contrast agar panel tetap fokus.</p>
+        <code>/backgrounds/dashboard-field.svg</code>
+      </div>
+      <div class="asset-card">
+        <div class="asset-preview" style="background-image:url('data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2232%22 height=%2232%22 viewBox=%220 0 32 32%22 fill=%22none%22%3E%3Cpath d=%22M16 14.5v3M14.5 16h3%22 stroke=%22%231F5C43%22 stroke-opacity=%220.18%22 stroke-width=%221%22 stroke-linecap=%22round%22/%3E%3C/svg%3E');background-size:32px 32px;"></div>
+        <h4>pattern-grid.svg</h4>
+        <p>Tile 32×32 pola plus minimalis untuk section/footer, bisa juga jadi tekstur tombol atau kartu.</p>
+        <code>/backgrounds/pattern-grid.svg</code>
+      </div>
+    </div>
+    <div class="grid-2" style="margin-top:18px">
+      <div class="asset-card">
+        <div class="asset-preview" style="background:#1F5C43;display:grid;place-items:center">
+          <div class="bg-svg" style="position:absolute;inset:0;background-image:url('data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22192%22 height=%22192%22 viewBox=%220 0 192 192%22%3E%3Cfilter id=%22n%22%3E%3CfeTurbulence type=%22fractalNoise%22 baseFrequency=%220.85%22 numOctaves=%222%22 stitchTiles=%22stitch%22/%3E%3CfeColorMatrix type=%22saturate%22 values=%220%22/%3E%3C/filter%3E%3Crect width=%22192%22 height=%22192%22 filter=%22url(%23n)%22 opacity=%220.05%22/%3E%3C/svg%3E');background-size:192px 192px;"></div>
+        </div>
+        <h4>grain.svg</h4>
+        <p>Overlay grain halus (tile 192px) untuk menghilangkan kesan flat/datar di kartu gelap &amp; hero.</p>
+        <code>/backgrounds/grain.svg</code>
+      </div>
+      <div class="asset-card" style="justify-content:center">
+        <h4>Cara pakai (saat nanti diterapkan)</h4>
+        <pre><span class="c">/* globals.css — landing */</span>
+body {
+  <span class="k">background-color</span>: #F3F5EE;
+  <span class="k">background-image</span>:
+    url("/backgrounds/grain.svg"),
+    url("/backgrounds/hero-field.svg");
+  <span class="k">background-size</span>: 192px 192px, cover;
+  <span class="k">background-position</span>: 0 0, center top;
+  <span class="k">background-repeat</span>: repeat, no-repeat;
+}
+
+<span class="c">/* main dashboard */</span>
+.dashboard-bg {
+  <span class="k">background-image</span>: url("/backgrounds/dashboard-field.svg");
+  <span class="k">background-size</span>: cover;
+  <span class="k">background-attachment</span>: fixed;
+}</pre>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>5 · Mapping token lama → baru</h2>
+      <p class="sub">Cukup ganti nilai di <code>@theme inline</code> pada <code>frontend/src/app/globals.css</code>; nama token tidak berubah sehingga komponen yang sudah jadi tetap kompatibel.</p>
+    </div>
+    <table class="map-table">
+      <thead><tr><th>Token</th><th>Sekarang</th><th>Baru</th><th>Peran</th></tr></thead>
+      <tbody>
+        <tr><td><code>--color-paper</code></td><td><span class="color-dot" style="background:#f5f5f2"></span>#f5f5f2</td><td><span class="color-dot" style="background:#F3F5EE"></span><strong>#F3F5EE</strong></td><td>Latar halaman</td></tr>
+        <tr><td><code>--color-surface</code></td><td><span class="color-dot" style="background:#ffffff"></span>#ffffff</td><td><span class="color-dot" style="background:#FDFDF9"></span><strong>#FDFDF9</strong></td><td>Kartu &amp; panel</td></tr>
+        <tr><td><code>--color-ink</code></td><td><span class="color-dot" style="background:#0d0d0c"></span>#0d0d0c</td><td><span class="color-dot" style="background:#13221A"></span><strong>#13221A</strong></td><td>Teks utama &amp; kartu gelap</td></tr>
+        <tr><td><code>--color-muted</code></td><td><span class="color-dot" style="background:#6c6c66"></span>#6c6c66</td><td><span class="color-dot" style="background:#5F6F63"></span><strong>#5F6F63</strong></td><td>Teks sekunder</td></tr>
+        <tr><td><code>--color-line</code></td><td><span class="color-dot" style="background:#e2e2dc"></span>#e2e2dc</td><td><span class="color-dot" style="background:#DDE4D6"></span><strong>#DDE4D6</strong></td><td>Border &amp; divider</td></tr>
+        <tr><td><code>--color-soft</code></td><td><span class="color-dot" style="background:#ecece7"></span>#ecece7</td><td><span class="color-dot" style="background:#E7EDE1"></span><strong>#E7EDE1</strong></td><td>Fill lembut &amp; hover</td></tr>
+      </tbody>
+    </table>
+    <p class="note">Tambahan token opsional: <code>--color-brand #1F5C43</code>, <code>--color-brand-strong #164533</code>, <code>--color-accent #C6E55A</code>, <code>--color-accent-ink #23350F</code>, <code>--color-harvest #E2A63D</code>, <code>--color-clay #C55B3D</code>.</p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    AgroVision · Botanical Field — palette &amp; asset proposal. Belum ada file komponen yang diubah.<br>
+    Asset: <span class="mono">frontend/public/backgrounds/hero-field.svg</span>, <span class="mono">dashboard-field.svg</span>, <span class="mono">pattern-grid.svg</span>, <span class="mono">grain.svg</span>
+  </div>
+</footer>
+</body>
+</html>
