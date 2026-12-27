@@ -42,7 +42,7 @@ export function HeroSection() {
         <div className="rise rise-2 lg:col-span-6">
           <div className="relative aspect-[4/3] overflow-hidden rounded-3xl bg-ink shadow-[0_30px_80px_-44px_rgba(19,34,26,0.55)] ring-1 ring-brand/15 sm:aspect-[16/11] lg:aspect-[5/4.6]">
             <Image
-              src="/samples/hero.jpg"
+              src="/assets/hero.jpg"
               alt="Contoh citra hama dari dataset IP102"
               fill
               priority
