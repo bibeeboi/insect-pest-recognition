@@ -46,7 +46,7 @@
 
 AgroVision AI (PestScan) is a **web-based pest classification system** that identifies **102 agricultural pest classes** from the IP102 dataset using deep learning. The system compares two convolutional neural networks — **EfficientNet-B0** and **MobileNetV2** — and combines them in a dual-model workflow with explainability, human-in-the-loop verification, and handling guidance.
 
-## Access the live demo at https://agrovision-api-fmqw.onrender.com/
+## Access the live demo at https://insect-pest-recognition.vercel.app/
 
 ### 🎓 Academic Context
 - **Course**: Machine Learning — Semester 7
