@@ -1,6 +1,12 @@
 <h1 align="center">🐛 AgroVision AI (PestScan)</h1>
 <h3 align="center">Deep Learning-Based Pest Classification on IP102</h3>
 
+<p align="center">
+  <a href="https://insect-pest-recognition.vercel.app/">
+    <img src="https://img.shields.io/badge/Live_Demo-insect--pest--recognition.vercel.app-1F5C43?style=for-the-badge&logo=vercel&logoColor=white" alt="Live Demo">
+  </a>
+</p>
+
 <div align="center">
   <a href="https://www.python.org/downloads/"><img src="https://img.shields.io/badge/Python-3.11+-3776AB?logo=python&logoColor=white" alt="Python 3.11+"></a>
   <a href="https://pytorch.org/"><img src="https://img.shields.io/badge/PyTorch-2.5%2B-EE4C2C?logo=pytorch&logoColor=white" alt="PyTorch 2.5+"></a>
@@ -39,6 +45,8 @@
 ## 🎯 Overview
 
 AgroVision AI (PestScan) is a **web-based pest classification system** that identifies **102 agricultural pest classes** from the IP102 dataset using deep learning. The system compares two convolutional neural networks — **EfficientNet-B0** and **MobileNetV2** — and combines them in a dual-model workflow with explainability, human-in-the-loop verification, and handling guidance.
+
+## Access the live demo at https://agrovision-api-fmqw.onrender.com/
 
 ### 🎓 Academic Context
 - **Course**: Machine Learning — Semester 7
