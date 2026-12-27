@@ -1,0 +1,17 @@
+.git
+.gitignore
+.commandcode
+README.md
+DEPLOYMENT.md
+render.yaml
+*.md
+IP102_EfficientNet_vs_MobileNetV2.ipynb
+frontend
+eda
+backend/data
+**/__pycache__
+**/*.py[cod]
+.venv
+backend/.venv
+.env
+.env.*

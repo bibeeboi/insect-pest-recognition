@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: agrovision-api
+    runtime: docker
+    plan: free
+    region: singapore
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /api/v1/health
+    autoDeploy: true
+    envVars:
+      - key: AGROVISION_DEVICE
+        value: cpu
+      - key: AGROVISION_DATA_DIR
+        value: /app/backend/data
+      - key: AGROVISION_DATASET_ROOT
+        value: /app/backend/catalog_samples
