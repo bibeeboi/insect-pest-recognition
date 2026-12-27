@@ -6,7 +6,7 @@ export const LANDING_METRICS = {
     {
       key: "mobilenet_v2",
       name: "MobileNetV2",
-      role: "Mode Cepat",
+      role: "Ringan",
       accuracy: 0.4651924651924652,
       inferenceMs: 2.0059531531583894,
       sizeMb: 9.22651195526123,
@@ -14,7 +14,7 @@ export const LANDING_METRICS = {
     {
       key: "efficientnet_b0",
       name: "EfficientNet-B0",
-      role: "Mode Presisi",
+      role: "Akurasi tertinggi",
       accuracy: 0.47174447174447176,
       inferenceMs: 2.067600245698413,
       sizeMb: 16.082573890686035,

@@ -328,61 +328,38 @@ class ModelService:
 
 def compute_consensus(
     results: dict[str, dict],
-    mode: str,
     threshold: float,
 ) -> dict:
-    keys = list(results.keys())
-    if len(keys) == 2:
-        efficientnet = results.get("efficientnet_b0")
-        mobilenet = results.get("mobilenet_v2")
-        if efficientnet is not None and mobilenet is not None:
-            eff_top = efficientnet["predictions"][0]
-            mob_top = mobilenet["predictions"][0]
-            agreed = eff_top["class_id"] == mob_top["class_id"]
-            if agreed:
-                confidence = (eff_top["probability"] + mob_top["probability"]) / 2
-                status = "verified" if confidence >= threshold else "expert_check"
-                message = (
-                    "Kedua model sepakat dengan keyakinan tinggi."
-                    if status == "verified"
-                    else "Model sepakat, tetapi keyakinan di bawah ambang batas. Perlu verifikasi ahli."
-                )
-                top_class = dict(eff_top)
-                top_class["probability"] = round(confidence, 6)
-            else:
-                agreed = False
-                status = "disagreement"
-                top_class = dict(
-                    eff_top if eff_top["probability"] >= mob_top["probability"] else mob_top
-                )
-                confidence = max(eff_top["probability"], mob_top["probability"])
-                message = (
-                    "Kedua model memprediksi kelas berbeda. Tinjau visualisasi area deteksi untuk menilai lebih lanjut."
-                )
-            return {
-                "status": status,
-                "label": STATUS_LABELS[status],
-                "agreed": agreed,
-                "confidence": round(float(confidence), 6),
-                "top_class": top_class,
-                "threshold": round(float(threshold), 4),
-                "message": message,
-            }
-
-    only = next(iter(results.values()))
-    top = only["predictions"][0]
-    status = "verified" if top["probability"] >= threshold else "expert_check"
-    message = (
-        "Keyakinan model di atas ambang batas."
-        if status == "verified"
-        else "Keyakinan model di bawah ambang batas. Perlu verifikasi ahli."
-    )
+    efficientnet = results["efficientnet_b0"]
+    mobilenet = results["mobilenet_v2"]
+    eff_top = efficientnet["predictions"][0]
+    mob_top = mobilenet["predictions"][0]
+    agreed = eff_top["class_id"] == mob_top["class_id"]
+    if agreed:
+        confidence = (eff_top["probability"] + mob_top["probability"]) / 2
+        status = "verified" if confidence >= threshold else "expert_check"
+        message = (
+            "Kedua model sepakat dengan keyakinan tinggi."
+            if status == "verified"
+            else "Model sepakat, tetapi keyakinan di bawah ambang batas. Perlu verifikasi ahli."
+        )
+        top_class = dict(eff_top)
+        top_class["probability"] = round(confidence, 6)
+    else:
+        status = "disagreement"
+        top_class = dict(
+            eff_top if eff_top["probability"] >= mob_top["probability"] else mob_top
+        )
+        confidence = max(eff_top["probability"], mob_top["probability"])
+        message = (
+            "Kedua model memprediksi kelas berbeda. Tinjau visualisasi area deteksi untuk menilai lebih lanjut."
+        )
     return {
         "status": status,
         "label": STATUS_LABELS[status],
-        "agreed": True,
-        "confidence": round(float(top["probability"]), 6),
-        "top_class": dict(top),
+        "agreed": agreed,
+        "confidence": round(float(confidence), 6),
+        "top_class": top_class,
         "threshold": round(float(threshold), 4),
         "message": message,
     }

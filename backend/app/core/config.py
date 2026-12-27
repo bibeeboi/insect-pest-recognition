@@ -63,10 +63,8 @@ MAX_UPLOAD_BYTES = int(
     os.getenv("AGROVISION_MAX_UPLOAD_BYTES", str(10 * 1024 * 1024))
 )
 
-DEFAULT_MODE = "both"
 DEFAULT_TOP_K = 5
 DEFAULT_CONFIDENCE_THRESHOLD = 0.60
-VALID_MODES = {"efficientnet_b0", "mobilenet_v2", "both"}
 
 STATUS_LABELS = {
     "verified": "Terverifikasi",

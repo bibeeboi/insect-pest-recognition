@@ -11,37 +11,14 @@ import {
 
 import { api, ApiError } from "@/lib/api";
 import { percent } from "@/lib/format";
-import type { HealthResponse, ModelMode, Settings } from "@/lib/types";
+import type { HealthResponse, Settings } from "@/lib/types";
 
 const DEFAULT_SETTINGS: Settings = {
-  default_mode: "both",
   top_k: 5,
   show_heatmap: true,
   auto_save_history: true,
   confidence_threshold: 0.6,
 };
-
-const MODE_OPTIONS: {
-  value: ModelMode;
-  label: string;
-  hint: string;
-}[] = [
-  {
-    value: "mobilenet_v2",
-    label: "Mode Cepat",
-    hint: "MobileNetV2, ringan untuk lapangan",
-  },
-  {
-    value: "efficientnet_b0",
-    label: "Mode Presisi",
-    hint: "EfficientNet-B0, akurasi uji tertinggi",
-  },
-  {
-    value: "both",
-    label: "Dual Model",
-    hint: "Jalankan dan bandingkan keduanya",
-  },
-];
 
 function ToggleRow({
   checked,
@@ -140,53 +117,6 @@ export function SettingsView({
       <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_340px]">
         <section className="space-y-5 rounded-3xl border border-line bg-surface p-5 md:p-6">
           <div>
-            <h3 className="text-sm font-semibold tracking-tight">
-              Mode Default
-            </h3>
-            <p className="mt-0.5 text-[11px] text-muted">
-              Mode yang dipilih otomatis saat membuka Live Scan.
-            </p>
-            <div className="mt-3 grid gap-2 sm:grid-cols-3">
-              {MODE_OPTIONS.map((option) => {
-                const selected = form.default_mode === option.value;
-                return (
-                  <button
-                    key={option.value}
-                    type="button"
-                    aria-pressed={selected}
-                    onClick={() =>
-                      setForm({ ...form, default_mode: option.value })
-                    }
-                    className={`rounded-2xl border p-3.5 text-left transition-colors ${
-                      selected
-                        ? "border-brand bg-soft"
-                        : "border-line bg-paper hover:bg-surface"
-                    }`}
-                  >
-                    <span className="flex items-center gap-2">
-                      <span
-                        className={`flex h-4 w-4 items-center justify-center rounded-full border ${
-                          selected ? "border-brand" : "border-line bg-surface"
-                        }`}
-                      >
-                        {selected ? (
-                          <span className="h-2 w-2 rounded-full bg-brand" />
-                        ) : null}
-                      </span>
-                      <span className="text-sm font-medium">
-                        {option.label}
-                      </span>
-                    </span>
-                    <span className="mt-1.5 block text-[11px] leading-relaxed text-muted">
-                      {option.hint}
-                    </span>
-                  </button>
-                );
-              })}
-            </div>
-          </div>
-
-          <div className="border-t border-line pt-5">
             <div className="flex items-center justify-between gap-3">
               <div>
                 <label
@@ -232,8 +162,8 @@ export function SettingsView({
                   Ambang keyakinan konsensus
                 </label>
                 <p className="mt-0.5 text-[11px] text-muted">
-                  Batas untuk status Terverifikasi. Pada mode dual, keyakinan
-                  memakai rata-rata saat kedua model sepakat.
+                  Batas untuk status Terverifikasi. Keyakinan memakai
+                  rata-rata saat kedua model sepakat.
                 </p>
               </div>
               <span className="rounded-full bg-soft px-2.5 py-1 font-mono text-xs">

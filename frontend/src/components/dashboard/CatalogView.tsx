@@ -19,11 +19,6 @@ import type {
 
 const MODEL_ORDER: ModelKey[] = ["efficientnet_b0", "mobilenet_v2"];
 
-const MODEL_ROLE: Record<ModelKey, string> = {
-  efficientnet_b0: "Mode Presisi",
-  mobilenet_v2: "Mode Cepat",
-};
-
 function SampleImage({
   classId,
   name,
@@ -417,10 +412,7 @@ export function CatalogView() {
                           key={key}
                           className="rounded-2xl border border-line bg-surface p-4"
                         >
-                          <p className="font-mono text-[10px] text-muted">
-                            {MODEL_ROLE[key]}
-                          </p>
-                          <h4 className="mt-0.5 text-sm font-semibold tracking-tight">
+                          <h4 className="text-sm font-semibold tracking-tight">
                             {key === "efficientnet_b0"
                               ? "EfficientNet-B0"
                               : "MobileNetV2"}

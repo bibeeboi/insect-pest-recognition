@@ -432,11 +432,6 @@ export function AnalyticsView({
                     <h4 className="text-sm font-semibold tracking-tight">
                       {model.display_name}
                     </h4>
-                    <span className="font-mono text-[10px] text-muted">
-                      {model.key === "efficientnet_b0"
-                        ? "Mode Presisi"
-                        : "Mode Cepat"}
-                    </span>
                   </div>
                   <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4">
                     <div>

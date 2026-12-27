@@ -248,7 +248,6 @@ export interface AnalyticsSummaryResponse {
 }
 
 export interface Settings {
-  default_mode: ModelMode;
   top_k: number;
   show_heatmap: boolean;
   auto_save_history: boolean;

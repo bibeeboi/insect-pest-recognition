@@ -19,8 +19,8 @@ export function HeroSection() {
             Deteksi <span className="text-brand">102 hama</span> dari satu foto.
           </h1>
           <p className="mt-5 max-w-[46ch] text-base leading-relaxed text-muted md:text-lg">
-            EfficientNet-B0 untuk presisi, MobileNetV2 untuk kecepatan
-            lapangan. Lengkap dengan saran penanganan.
+            EfficientNet-B0 dan MobileNetV2 berjalan bersamaan pada setiap
+            foto, lengkap dengan konsensus dan saran penanganan.
           </p>
           <div className="mt-8 flex flex-wrap items-center gap-3">
             <Link

@@ -4,13 +4,11 @@ import json
 
 from app.core.config import (
     DEFAULT_CONFIDENCE_THRESHOLD,
-    DEFAULT_MODE,
     DEFAULT_TOP_K,
 )
 from app.core.database import get_connection
 
 DEFAULT_SETTINGS: dict[str, object] = {
-    "default_mode": DEFAULT_MODE,
     "top_k": DEFAULT_TOP_K,
     "show_heatmap": True,
     "auto_save_history": True,

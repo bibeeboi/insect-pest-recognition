@@ -55,7 +55,7 @@ AgroVision AI (PestScan) is a **web-based pest classification system** that iden
 - **Dataset**: IP102 — Large-Scale Benchmark Dataset for Insect Pest Recognition
 
 ### 🌟 Project Highlights
-- ✅ Dual-model classification: EfficientNet-B0 (precision) and MobileNetV2 (speed)
+- ✅ Dual-model classification: EfficientNet-B0 and MobileNetV2 with consensus
 - ✅ Consensus logic: **Terverifikasi**, **Perlu Cek Ahli**, and **Beda Prediksi**
 - ✅ Grad-CAM heatmaps for visual explanation of model attention
 - ✅ Human-in-the-loop label confirmation with audit notes
@@ -109,7 +109,7 @@ Validation report (`dataset_validation.json`): **passed**
 
 Both models use ImageNet-pretrained backbones and the same two-stage transfer-learning protocol. The classification head maps features to 102 logits; the best checkpoint is selected by highest validation accuracy (tie-break: lower validation loss).
 
-### 1️⃣ EfficientNet-B0 — Mode Presisi
+### 1️⃣ EfficientNet-B0
 
 **Pipeline Overview:**
 ```
@@ -140,7 +140,7 @@ Softmax probabilities + Grad-CAM
 
 ---
 
-### 2️⃣ MobileNetV2 — Mode Cepat
+### 2️⃣ MobileNetV2
 
 **Pipeline Overview:**
 ```
@@ -287,13 +287,12 @@ Each class is evaluated on 10–12 test images (mostly 12). The tables below hig
 
 | Model | ✅ Strengths | ⚠️ Weaknesses | 💡 Best Use Case |
 |-------|-------------|---------------|------------------|
-| **EfficientNet-B0** | • Highest test accuracy (47.17%)<br>• Highest recall (47.25%) & macro F1 (46.48%)<br>• Best validation accuracy (48.94%)<br>• Good Grad-CAM localization | • Larger checkpoint (16.08 MB, 4.14M params)<br>• Longer training (~24 min)<br>• Slightly slower inference (2.07 ms/img)<br>• Fewer classes with F1 ≥ 0.70 (11) | Accuracy-oriented validation and "Mode Presisi" |
-| **MobileNetV2** | • Compact (9.23 MB, 2.35M params — 42.6% smaller)<br>• Faster training (~16.5 min) and inference (2.01 ms/img)<br>• Highest macro precision (48.14%)<br>• More classes with F1 ≥ 0.70 (16) | • Lower accuracy (46.52%) and macro F1 (45.95%)<br>• Three classes with F1 = 0.00<br>• Lower recall (46.57%) | Resource-constrained, mobile, and "Mode Cepat" field use |
+| **EfficientNet-B0** | • Highest test accuracy (47.17%)<br>• Highest recall (47.25%) & macro F1 (46.48%)<br>• Best validation accuracy (48.94%)<br>• Good Grad-CAM localization | • Larger checkpoint (16.08 MB, 4.14M params)<br>• Longer training (~24 min)<br>• Slightly slower inference (2.07 ms/img)<br>• Fewer classes with F1 ≥ 0.70 (11) | Accuracy-oriented validation |
+| **MobileNetV2** | • Compact (9.23 MB, 2.35M params — 42.6% smaller)<br>• Faster training (~16.5 min) and inference (2.01 ms/img)<br>• Highest macro precision (48.14%)<br>• More classes with F1 ≥ 0.70 (16) | • Lower accuracy (46.52%) and macro F1 (45.95%)<br>• Three classes with F1 = 0.00<br>• Lower recall (46.57%) | Resource-constrained and mobile field use |
 
 ### Consensus Workflow in the App
 
-- **Dual mode**: if both models agree and average top-1 confidence ≥ threshold (default 0.60) → **Terverifikasi**; agree but below threshold → **Perlu Cek Ahli**; top-1 differs → **Beda Prediksi**.
-- **Single mode**: top-1 ≥ threshold → **Terverifikasi**, otherwise → **Perlu Cek Ahli**.
+- **Consensus**: both models run on every scan; if they agree and average top-1 confidence ≥ threshold (default 0.60) → **Terverifikasi**; agree but below threshold → **Perlu Cek Ahli**; top-1 differs → **Beda Prediksi**.
 - **Manual confirmation**: users can select/confirm the true class with an optional note; the effective status becomes **Terverifikasi** while the original system status is preserved.
 - The threshold and defaults can be adjusted in the **Pengaturan** tab.
 
@@ -303,7 +302,7 @@ Each class is evaluated on 10–12 test images (mostly 12). The tables below hig
 
 ### 🖼️ Live Scan
 - Upload an image (drag & drop, file picker, or camera capture) up to 10 MB
-- Choose **Cepat** (MobileNetV2), **Presisi** (EfficientNet-B0), or **Dual** (both models)
+- Both models run on every scan (EfficientNet-B0 + MobileNetV2) and are compared via consensus
 - Top-K predictions with confidence bars and handling guidance
 - Toggleable Grad-CAM heatmaps alongside the input image
 
@@ -321,7 +320,7 @@ Each class is evaluated on 10–12 test images (mostly 12). The tables below hig
 - Global search by class name, ID, or label
 
 ### ⚙️ Settings
-- Default mode, Top-K, confidence threshold, Grad-CAM default, auto-save history
+- Top-K, confidence threshold, Grad-CAM default, auto-save history
 - Backend/model health status panel
 
 ### 🎨 Interface
@@ -391,12 +390,12 @@ npm run typecheck
 
 ### Using the Dashboard
 
-1. **Live Scan** — upload/drop a pest photo or use the camera, choose **Cepat**, **Presisi**, or **Dual**, then run the analysis.
+1. **Live Scan** — upload/drop a pest photo or use the camera, then run the analysis (both models run).
 2. **Review results** — inspect the consensus badge, top-K predictions, Grad-CAM heatmaps, and handling guidance.
 3. **Confirm label** — click **Konfirmasi Label** to choose the true class and add an optional note.
 4. **Compare models** — open **Bandingkan Model** for metrics, training curves, confusion matrices, and per-class F1 gaps.
 5. **Explore catalog** — browse or search all 102 classes with real test-set samples.
-6. **Analytics & Settings** — review scan statistics and adjust default mode, Top-K, confidence threshold, and history behavior.
+6. **Analytics & Settings** — review scan statistics and adjust Top-K, confidence threshold, and history behavior.
 
 ### Access from Other Devices (Local Network)
 
@@ -412,7 +411,7 @@ This project runs locally (no public deployment is bundled):
 - Dashboard: `http://localhost:3000/dashboard`
 
 ### Demo Features
-- ✅ All three modes (Cepat, Presisi, Dual) available
+- ✅ Dual-model scan (EfficientNet-B0 + MobileNetV2) on every upload
 - ✅ Live upload / camera scanning
 - ✅ Grad-CAM visual explanation
 - ✅ 102-class catalog and model comparison

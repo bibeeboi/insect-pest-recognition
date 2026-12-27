@@ -9,7 +9,7 @@ from uuid import uuid4
 from fastapi import APIRouter, File, Form, HTTPException, UploadFile
 from PIL import Image, UnidentifiedImageError
 
-from app.core.config import MAX_UPLOAD_BYTES, MODEL_ORDER, UPLOADS_DIR, VALID_MODES
+from app.core.config import MAX_UPLOAD_BYTES, MODEL_ORDER, UPLOADS_DIR
 from app.schemas.prediction import PredictResponse
 from app.services import scan_service, settings_service
 from app.services.guidance_service import build_guidance
@@ -25,20 +25,12 @@ router = APIRouter(tags=["prediction"])
 @router.post("/predict", response_model=PredictResponse)
 def predict_image(
     file: Annotated[UploadFile, File(description="Gambar hama (JPG/PNG/WEBP)")],
-    model: Annotated[
-        str | None, Form(description="efficientnet_b0 | mobilenet_v2 | both")
-    ] = None,
     top_k: Annotated[int | None, Form(ge=1, le=10)] = None,
     explain: Annotated[bool | None, Form(description="Buat heatmap Grad-CAM")] = None,
 ) -> dict:
     started = time.perf_counter()
     settings = settings_service.get_settings()
-    mode = model or settings["default_mode"]
-    if mode not in VALID_MODES:
-        raise HTTPException(
-            status_code=400,
-            detail=f"Mode tidak valid. Pilihan: {sorted(VALID_MODES)}",
-        )
+    mode = "both"
     effective_top_k = int(top_k if top_k is not None else settings["top_k"])
     effective_explain = bool(
         explain if explain is not None else settings["show_heatmap"]
@@ -66,7 +58,7 @@ def predict_image(
         ) from exc
 
     service = get_model_service()
-    model_keys = list(MODEL_ORDER) if mode == "both" else [mode]
+    model_keys = list(MODEL_ORDER)
     missing = [key for key in model_keys if not service.is_ready(key)]
     if missing:
         detail = "; ".join(service.unavailable_reason(key) for key in missing)
@@ -89,9 +81,7 @@ def predict_image(
     except ModelUnavailableError as exc:
         raise HTTPException(status_code=503, detail=str(exc)) from exc
 
-    consensus = compute_consensus(
-        results, mode, float(settings["confidence_threshold"])
-    )
+    consensus = compute_consensus(results, float(settings["confidence_threshold"]))
     guidance = build_guidance(consensus["top_class"]["name"])
     total_ms = (time.perf_counter() - started) * 1000
 

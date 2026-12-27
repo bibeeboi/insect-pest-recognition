@@ -3,7 +3,6 @@ import type {
   ClassListResponse,
   HealthResponse,
   ModelComparisonResponse,
-  ModelMode,
   ModelStatus,
   PestClassDetail,
   PredictResponse,
@@ -104,13 +103,10 @@ export const api = {
 
   predict: (
     file: File,
-    options: { model?: ModelMode; topK?: number; explain?: boolean } = {},
+    options: { topK?: number; explain?: boolean } = {},
   ) => {
     const form = new FormData();
     form.append("file", file);
-    if (options.model) {
-      form.append("model", options.model);
-    }
     if (options.topK) {
       form.append("top_k", String(options.topK));
     }

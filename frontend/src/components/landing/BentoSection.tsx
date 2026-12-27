@@ -28,8 +28,8 @@ export function BentoSection() {
           Dua model, satu alur kerja.
         </h2>
         <p className="mt-4 text-base leading-relaxed text-muted">
-          Pilih Mode Cepat untuk lapangan atau Mode Presisi untuk validasi.
-          Bandingkan keduanya saat butuh kepastian.
+          Kedua model berjalan pada setiap scan. Bandingkan prediksinya dan
+          lihat status konsensusnya.
         </p>
       </div>
 
@@ -38,7 +38,7 @@ export function BentoSection() {
           <div className="flex items-start justify-between gap-4">
             <div>
               <h3 className="text-xl font-semibold tracking-tight">
-                Mode Cepat vs Presisi
+                MobileNetV2 vs EfficientNet-B0
               </h3>
               <p className="mt-2 max-w-[48ch] text-sm leading-relaxed text-muted">
                 Dua arsitektur dilatih pada split dan preprocessing yang sama,

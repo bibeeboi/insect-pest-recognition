@@ -29,7 +29,6 @@ function protocolValue(value: unknown): string {
 }
 
 function ModelOverviewCard({ model }: { model: ModelComparisonItem }) {
-  const isPresisi = model.key === "efficientnet_b0";
   const formatMb = (value: number | null) =>
     value === null
       ? "-"
@@ -39,10 +38,7 @@ function ModelOverviewCard({ model }: { model: ModelComparisonItem }) {
     <article className="rounded-3xl border border-line bg-surface p-5 md:p-6">
       <div className="flex items-start justify-between gap-3">
         <div>
-          <p className="font-mono text-[11px] text-brand">
-            {isPresisi ? "Mode Presisi" : "Mode Cepat"}
-          </p>
-          <h3 className="mt-1 text-xl font-semibold tracking-tight">
+          <h3 className="text-xl font-semibold tracking-tight">
             {model.display_name}
           </h3>
         </div>

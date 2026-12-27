@@ -20,11 +20,6 @@ import type {
 
 const MODEL_ORDER: ModelKey[] = ["efficientnet_b0", "mobilenet_v2"];
 
-const MODEL_ROLE: Record<ModelKey, string> = {
-  efficientnet_b0: "Mode Presisi",
-  mobilenet_v2: "Mode Cepat",
-};
-
 const CONSENSUS_STYLE: Record<ScanStatus, string> = {
   verified: "border-verified-line bg-verified-soft/70",
   expert_check: "border-expert-line bg-expert-soft/70",
@@ -199,9 +194,6 @@ export function PredictionPanel({
                       <h3 className="text-sm font-semibold tracking-tight">
                         {result.display_name}
                       </h3>
-                      <p className="mt-0.5 text-[11px] text-muted">
-                        {MODEL_ROLE[key]}
-                      </p>
                     </div>
                     <span className="rounded-full bg-soft px-2 py-1 font-mono text-[10px] text-muted">
                       {formatMs(result.inference_ms, 1)}

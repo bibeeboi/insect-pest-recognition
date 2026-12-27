@@ -6,7 +6,6 @@ import {
   Camera,
   CheckCircle,
   Image as ImageIcon,
-  Lightning,
   SpinnerGap,
   Target,
   UploadSimple,
@@ -17,33 +16,7 @@ import {
 import { mediaUrl } from "@/lib/api";
 import { MODE_LABEL, MAX_UPLOAD_MB } from "@/lib/constants";
 import { formatBytes, formatMs } from "@/lib/format";
-import type { ModelKey, ModelMode, ScanDetail } from "@/lib/types";
-
-const MODE_OPTIONS: {
-  value: ModelMode;
-  label: string;
-  hint: string;
-  Icon: typeof Lightning;
-}[] = [
-  {
-    value: "mobilenet_v2",
-    label: "Cepat",
-    hint: "MobileNetV2",
-    Icon: Lightning,
-  },
-  {
-    value: "efficientnet_b0",
-    label: "Presisi",
-    hint: "EfficientNet-B0",
-    Icon: Target,
-  },
-  {
-    value: "both",
-    label: "Dual",
-    hint: "Bandingkan model",
-    Icon: ArrowsLeftRight,
-  },
-];
+import type { ModelKey, ScanDetail } from "@/lib/types";
 
 const MODEL_ORDER: ModelKey[] = ["efficientnet_b0", "mobilenet_v2"];
 
@@ -63,8 +36,6 @@ function StatusGlassPill({ status, label }: { status: string; label: string }) {
 }
 
 export function LiveScanView({
-  mode,
-  onModeChange,
   topK,
   scan,
   pendingPreviewUrl,
@@ -74,8 +45,6 @@ export function LiveScanView({
   onAnalyze,
   onReset,
 }: {
-  mode: ModelMode;
-  onModeChange: (mode: ModelMode) => void;
   topK: number;
   scan: ScanDetail | null;
   pendingPreviewUrl: string | null;
@@ -136,44 +105,13 @@ export function LiveScanView({
       className="flex flex-col gap-4"
       aria-label="Live Scan"
     >
-      <div className="flex flex-col justify-between gap-3 md:flex-row md:items-center">
+      <div className="flex flex-col gap-3">
         <div>
           <h2 className="text-lg font-semibold tracking-tight">Live Scan</h2>
           <p className="mt-0.5 text-xs text-muted">
             Unggah foto hama, lalu model akan mengklasifikasikan 102 kelas
             IP102.
           </p>
-        </div>
-
-        <div
-          className="inline-flex w-fit items-center gap-1 rounded-full border border-line bg-surface p-1"
-          role="group"
-          aria-label="Pilih mode model"
-        >
-          {MODE_OPTIONS.map((option) => {
-            const active = mode === option.value;
-            const Icon = option.Icon;
-            return (
-              <button
-                key={option.value}
-                type="button"
-                title={`${option.label} · ${option.hint}`}
-                aria-pressed={active}
-                onClick={() => onModeChange(option.value)}
-                className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-medium transition-colors ${
-                  active
-                    ? "bg-brand text-white"
-                    : "text-muted hover:bg-soft hover:text-brand"
-                }`}
-              >
-                <Icon
-                  size={14}
-                  weight={active ? "fill" : "regular"}
-                />
-                {option.label}
-              </button>
-            );
-          })}
         </div>
       </div>
 
@@ -239,7 +177,7 @@ export function LiveScanView({
             </button>
           </div>
           <p className="mt-5 font-mono text-[11px] text-muted">
-            {MODE_LABEL[mode]} · Top-{topK}
+            {MODE_LABEL.both} · Top-{topK}
           </p>
         </div>
       ) : null}
@@ -258,7 +196,7 @@ export function LiveScanView({
           <div className="scanline pointer-events-none absolute left-0 right-0 h-0.5 bg-accent shadow-[0_0_18px_rgba(198,229,90,0.8)]" />
           <div className="glass-pill absolute left-1/2 top-1/2 flex -translate-x-1/2 -translate-y-1/2 items-center gap-2 rounded-full px-4 py-2 text-sm font-medium text-white">
             <SpinnerGap size={16} className="animate-spin" />
-            Menganalisis {MODE_LABEL[mode].toLowerCase()}...
+            Menganalisis {MODE_LABEL.both.toLowerCase()}...
           </div>
           <span className="sr-only" aria-live="polite">
             Sedang menganalisis gambar

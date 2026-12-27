@@ -21,7 +21,6 @@ import { api, ApiError } from "@/lib/api";
 import { MAX_UPLOAD_MB } from "@/lib/constants";
 import type {
   HealthResponse,
-  ModelMode,
   ScanCounts,
   ScanDetail,
   ScanStatus,
@@ -30,7 +29,6 @@ import type {
 } from "@/lib/types";
 
 const DEFAULT_SETTINGS: Settings = {
-  default_mode: "both",
   top_k: 5,
   show_heatmap: true,
   auto_save_history: true,
@@ -63,7 +61,6 @@ export function DashboardShell() {
   );
 
   const [settings, setSettings] = useState<Settings>(DEFAULT_SETTINGS);
-  const [mode, setMode] = useState<ModelMode>(DEFAULT_SETTINGS.default_mode);
   const [explain, setExplain] = useState(DEFAULT_SETTINGS.show_heatmap);
   const [topK, setTopK] = useState(DEFAULT_SETTINGS.top_k);
 
@@ -129,7 +126,6 @@ export function DashboardShell() {
           return;
         }
         setSettings(response);
-        setMode(response.default_mode);
         setExplain(response.show_heatmap);
         setTopK(response.top_k);
       })
@@ -213,7 +209,6 @@ export function DashboardShell() {
 
       try {
         const response = await api.predict(file, {
-          model: mode,
           topK,
           explain,
         });
@@ -253,7 +248,7 @@ export function DashboardShell() {
         setIsAnalyzing(false);
       }
     },
-    [mode, topK, explain, refreshScans, clearPendingPreview],
+    [topK, explain, refreshScans, clearPendingPreview],
   );
 
   const handleSelectScan = useCallback(
@@ -305,7 +300,6 @@ export function DashboardShell() {
 
   const handleSettingsSaved = useCallback((updated: Settings) => {
     setSettings(updated);
-    setMode(updated.default_mode);
     setExplain(updated.show_heatmap);
     setTopK(updated.top_k);
   }, []);
@@ -358,8 +352,6 @@ export function DashboardShell() {
 
               <div className="order-1 flex min-h-0 flex-col gap-4 p-4 md:p-6 lg:h-full lg:overflow-y-auto dashboard-scroll">
                 <LiveScanView
-                  mode={mode}
-                  onModeChange={setMode}
                   topK={topK}
                   scan={selectedScan}
                   pendingPreviewUrl={pendingPreviewUrl}
@@ -393,7 +385,6 @@ export function DashboardShell() {
               {activeTab === "compare" ? (
                 <CompareView
                   onTryCompare={() => {
-                    setMode("both");
                     changeTab("scan");
                   }}
                 />
